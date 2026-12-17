@@ -38,17 +38,22 @@ void displayBooks() {
 }
 
 void searchBookById() {
+    if (books.empty()) {
+        cout << "No books in the library to search.\n";
+        return;
+    }
     int id;
     cout << "Enter book id to search: ";
     cin >> id;
     for (const Book& b : books) {
         if (b.id == id) {
-            cout << "Found: " << b.id << " | " << b.title << " | " << b.author
-                 << " | " << (b.available ? "Available" : "Issued") << "\n";
+            cout << "Found -> ID: " << b.id << " | Title: " << b.title
+                 << " | Author: " << b.author
+                 << " | Status: " << (b.available ? "Available" : "Issued") << "\n";
             return;
         }
     }
-    cout << "Book not found.\n";
+    cout << "Book with id " << id << " not found.\n";
 }
 
 int main() {
