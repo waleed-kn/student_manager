@@ -1,0 +1,7 @@
+# compiled files
+*.exe
+*.o
+*.out
+/library
+/release/
+*.zip
