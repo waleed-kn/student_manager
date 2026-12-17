@@ -16,6 +16,12 @@ void addBook() {
     Book b;
     cout << "Enter id: ";
     cin >> b.id;
+    for (const Book& existing : books) {
+        if (existing.id == b.id) {
+            cout << "A book with id " << b.id << " already exists.\n";
+            return;
+        }
+    }
     cin.ignore();
     cout << "Enter title: ";
     getline(cin, b.title);
