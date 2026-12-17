@@ -37,12 +37,32 @@ void displayBooks() {
     }
 }
 
+void searchBookById() {
+    if (books.empty()) {
+        cout << "No books in the library to search.\n";
+        return;
+    }
+    int id;
+    cout << "Enter book id to search: ";
+    cin >> id;
+    for (const Book& b : books) {
+        if (b.id == id) {
+            cout << "Found -> ID: " << b.id << " | Title: " << b.title
+                 << " | Author: " << b.author
+                 << " | Status: " << (b.available ? "Available" : "Issued") << "\n";
+            return;
+        }
+    }
+    cout << "Book with id " << id << " not found.\n";
+}
+
 int main() {
     int choice;
     do {
         cout << "\n--- Library Manager ---\n";
         cout << "1. Add book\n";
         cout << "2. Display all books\n";
+        cout << "3. Search book by id\n";
         cout << "0. Exit\n";
         cout << "Choice: ";
         cin >> choice;
@@ -50,6 +70,7 @@ int main() {
         switch (choice) {
             case 1: addBook(); break;
             case 2: displayBooks(); break;
+            case 3: searchBookById(); break;
             case 0: cout << "Goodbye!\n"; break;
             default: cout << "Invalid choice.\n";
         }
