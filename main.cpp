@@ -37,12 +37,31 @@ void displayBooks() {
     }
 }
 
+void issueBook() {
+    int id;
+    cout << "Enter book id to issue: ";
+    cin >> id;
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (!b.available) {
+                cout << "Book is already issued.\n";
+            } else {
+                b.available = false;
+                cout << "Book issued successfully.\n";
+            }
+            return;
+        }
+    }
+    cout << "Book not found.\n";
+}
+
 int main() {
     int choice;
     do {
         cout << "\n--- Library Manager ---\n";
         cout << "1. Add book\n";
         cout << "2. Display all books\n";
+        cout << "4. Issue book\n";
         cout << "0. Exit\n";
         cout << "Choice: ";
         cin >> choice;
@@ -50,6 +69,7 @@ int main() {
         switch (choice) {
             case 1: addBook(); break;
             case 2: displayBooks(); break;
+            case 4: issueBook(); break;
             case 0: cout << "Goodbye!\n"; break;
             default: cout << "Invalid choice.\n";
         }
